@@ -1,0 +1,6 @@
+{
+  "data": [
+    { "AUDIO_FILE": ["/mnt/input_audio_files/test1.wav"] },
+    { "AUDIO_FILE": ["/mnt/input_audio_files/test2.wav"] }
+  ]
+}

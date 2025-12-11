@@ -1,0 +1,80 @@
+name: "ensemble_voice_chat"
+platform: "ensemble"
+max_batch_size: 0
+
+input [
+  {
+    name: "AUDIO_INPUT"
+    data_type: TYPE_STRING
+    dims: [ 1 ]
+  },
+  {
+    name: "MAX_TOKENS"
+    data_type: TYPE_UINT32
+    dims: [ 1 ]
+    optional: true
+  }
+]
+
+output [
+  {
+    name: "FINAL_AUDIO"
+    data_type: TYPE_STRING
+    dims: [ 1 ]
+  },
+  {
+    name: "TRANSCRIPTION_OUTPUT"
+    data_type: TYPE_STRING
+    dims: [ 1 ]
+  },
+  {
+    name: "REPLY_TEXT_OUTPUT"
+    data_type: TYPE_STRING
+    dims: [ 1 ]
+  }
+]
+
+ensemble_scheduling {
+  step [
+    {
+      model_name: "whisper_large_v3_turbo"
+      model_version: -1
+      input_map {
+        key: "AUDIO_FILE"
+        value: "AUDIO_INPUT"
+      }
+      output_map {
+        key: "TRANSCRIPTION"
+        value: "TRANSCRIPTION_OUTPUT"
+      }
+    },
+    {
+      model_name: "llama3_ko_8b"
+      model_version: -1
+      input_map {
+        key: "PROMPT"
+        value: "TRANSCRIPTION_OUTPUT"
+      }
+      input_map {
+        key: "MAX_TOKENS"
+        value: "MAX_TOKENS"
+      }
+      output_map {
+        key: "TEXT"
+        value: "REPLY_TEXT_OUTPUT"
+      }
+    },
+    {
+      model_name: "mms_tts_kor"
+      model_version: -1
+      input_map {
+        key: "TEXT"
+        value: "REPLY_TEXT_OUTPUT"
+      }
+      output_map {
+        key: "GENERATED_AUDIO"
+        value: "FINAL_AUDIO"
+      }
+    }
+  ]
+}

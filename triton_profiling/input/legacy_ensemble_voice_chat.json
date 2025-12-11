@@ -1,0 +1,10 @@
+{
+  "data": [
+    { "AUDIO_INPUT": ["/mnt/input_audio_files/test1.wav"], "MAX_TOKENS": [100]},
+    { "AUDIO_INPUT": ["/mnt/input_audio_files/test2.wav"], "MAX_TOKENS": [100]},
+    { "AUDIO_INPUT": ["/mnt/input_audio_files/test1.wav"], "MAX_TOKENS": [200]},
+    { "AUDIO_INPUT": ["/mnt/input_audio_files/test2.wav"], "MAX_TOKENS": [200]},
+    { "AUDIO_INPUT": ["/mnt/input_audio_files/test1.wav"], "MAX_TOKENS": [300]},
+    { "AUDIO_INPUT": ["/mnt/input_audio_files/test1.wav"], "MAX_TOKENS": [300]},
+  ]
+}
